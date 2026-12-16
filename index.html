@@ -3,529 +3,759 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Michel Soto — Developer & Full-Stack Builder</title>
-    <meta name="description" content="Portafolio de Michel Soto. Desarrollador de software full-stack, ERPs y sistemas empresariales con TypeScript, Next.js, NestJS, PostgreSQL y Java." />
+    <title>Michel Soto — Soluciones Digitales para Negocios</title>
+    <meta name="description" content="Ayudamos a comercios, restaurantes, empresas y emprendimientos a ordenar su operación, controlar stock, agilizar pedidos y tener claridad financiera." />
+    <meta property="og:title" content="Michel Soto — Soluciones Digitales para Negocios" />
+    <meta property="og:description" content="Sistemas a medida para ordenar tu negocio, ahorrar tiempo y vender mejor." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0b0c0e" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-    <!-- Fondo animado -->
+    <!-- Fondo ambiental -->
     <div class="bg-grid" aria-hidden="true"></div>
-    <div class="bg-glow" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
 
-    <!-- Botón tema -->
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar modo">
-        <span class="toggle-icon"></span>
-    </button>
+    <!-- ====== BARRA DE NAVEGACIÓN ====== -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a href="#inicio" class="brand" aria-label="Inicio — Michel Soto">
+                <span class="brand-mark">MS</span>
+                <span class="brand-text">
+                    <strong>Michel Soto</strong>
+                    <small>Soluciones para Negocios</small>
+                </span>
+            </a>
 
-    <!-- Navegación flotante -->
-    <nav class="floating-nav" id="floatingNav">
-        <a href="#inicio">inicio</a>
-        <a href="#sobre-mi">sobre mí</a>
-        <a href="#habilidades">habilidades</a>
-        <a href="#proyectos">proyectos</a>
-        <a href="#contacto">contacto</a>
-    </nav>
+            <nav class="main-nav" aria-label="Navegación principal">
+                <a href="#soluciones">Qué resolvemos</a>
+                <a href="#proyectos">Casos reales</a>
+                <a href="#proceso">Cómo trabajamos</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
 
-    <div class="page-shell">
+            <div class="header-actions">
+                <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema oscuro o claro" title="Cambiar tema">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
 
+                <a href="#diagnostico" class="btn btn-sm btn-primary nav-cta">Evaluar mi negocio</a>
+
+                <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+                    <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="4" y1="7" x2="20" y2="7"></line>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                    <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú móvil -->
+        <div class="mobile-menu" id="mobileMenu" hidden>
+            <nav class="mobile-nav" aria-label="Navegación móvil">
+                <a href="#soluciones">Qué resolvemos</a>
+                <a href="#diagnostico">Diagnóstico rápido</a>
+                <a href="#proyectos">Casos reales</a>
+                <a href="#proceso">Cómo trabajamos</a>
+                <a href="#contacto" class="mobile-cta">Hablar de mi negocio →</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
         <!-- ====== HERO ====== -->
-        <header id="inicio" class="hero">
-            <div class="hero-meta">
-                <span class="badge">Welcome</span>
+        <section id="inicio" class="hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <h1 class="hero-title">
+                            Sistemas a medida que
+                            <span class="title-accent">ordenan y hacen crecer</span>
+                            tu negocio.
+                        </h1>
+
+                        <p class="hero-subtitle">
+                            Reemplazamos planillas caóticas, comandas en papel y sistemas lentos por herramientas claras para controlar tu stock, agilizar ventas y saber cuánto ganás.
+                        </p>
+
+                        <div class="hero-actions">
+                            <a href="#soluciones" class="btn btn-primary btn-lg">
+                                Ver qué resolvemos
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14"></path>
+                                    <path d="m12 5 7 7-7 7"></path>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <div class="hero-proof">
+                            <div class="proof-item">
+                                <span class="proof-num"><span id="expYears">2</span>+</span>
+                                <span class="proof-label">Años resolviendo negocios</span>
+                            </div>
+                            <div class="proof-divider" aria-hidden="true"></div>
+                            <div class="proof-item">
+                                <span class="proof-num">6+</span>
+                                <span class="proof-label">Soluciones entregadas</span>
+                            </div>
+                            <div class="proof-divider" aria-hidden="true"></div>
+                            <div class="proof-item">
+                                <span class="proof-num">100%</span>
+                                <span class="proof-label">Adaptado a tu operación</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta visual de perfil minimalista -->
+                    <div class="hero-visual">
+                        <div class="profile-card spotlight-card">
+                            <div class="profile-card-top">
+                                <span class="mono-tag">Michel Soto</span>
+                            </div>
+
+                            <div class="profile-photo-wrap">
+                                <img
+                                    class="profile-photo"
+                                    src="src/images/perfil-web.jpg"
+                                    alt="Michel Soto"
+                                    width="450"
+                                    height="800"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <div class="hero-layout">
-                <div class="hero-text-block">
-                    <p class="hero-eyebrow">// Developer & Software Builder</p>
-                    <h1 class="hero-name">
-                        <span class="name-line">Michel</span>
-                        <span class="name-line accent">Soto.</span>
-                    </h1>
-                    <p class="hero-bio">
-                        Desarrollador de software especializado en <strong>aplicaciones web y empresariales</strong>.
-                        Experiencia construyendo arquitecturas full-stack modernas con <strong>TypeScript, Next.js, NestJS y PostgreSQL</strong>, además de ecosistemas <strong>Java</strong> y <strong>GeneXus</strong>.
-                    </p>
-                    <div class="hero-cta">
-                        <a href="#proyectos" class="btn btn-ghost" style="border-color: var(--green); color: var(--green); background: var(--green-glow);">Ver proyectos ↓</a>
-                        <a href="#contacto" class="btn btn-ghost">Contactarme →</a>
-                    </div>
+            <!-- Cinta de necesidades que resolvemos -->
+            <div class="marquee-wrap" aria-label="Soluciones para negocios">
+                <div class="marquee-track">
+                    <span>Control de Stock</span>
+                    <span class="dot">◆</span>
+                    <span>Facturación &amp; IVA</span>
+                    <span class="dot">◆</span>
+                    <span>Comandas sin Papel</span>
+                    <span class="dot">◆</span>
+                    <span>Cajas &amp; Cobranzas</span>
+                    <span class="dot">◆</span>
+                    <span>Control Financiero</span>
+                    <span class="dot">◆</span>
+                    <span>Modernización de Sistemas</span>
+                    <span class="dot">◆</span>
+                    <span>Pedidos Rápidos</span>
+                    <span class="dot">◆</span>
+                    <span>Control de Stock</span>
+                    <span class="dot">◆</span>
+                    <span>Facturación &amp; IVA</span>
+                    <span class="dot">◆</span>
+                    <span>Comandas sin Papel</span>
+                    <span class="dot">◆</span>
+                    <span>Cajas &amp; Cobranzas</span>
+                    <span class="dot">◆</span>
+                    <span>Control Financiero</span>
+                    <span class="dot">◆</span>
+                    <span>Modernización de Sistemas</span>
+                    <span class="dot">◆</span>
+                    <span>Pedidos Rápidos</span>
+                    <span class="dot">◆</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== 01. QUÉ RESOLVEMOS ====== -->
+        <section id="soluciones" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-eyebrow">01 — Qué resolvemos</span>
+                    <h2>Problemas diarios que <em>solucionamos.</em></h2>
                 </div>
 
-                <div class="hero-image-block">
-                    <div class="profile-frame">
-                        <img class="profile-photo" src="src/images/perfil.jpg" alt="Michel Soto" loading="lazy" />
-                        <div class="profile-ring r1" aria-hidden="true"></div>
-                        <div class="profile-ring r2" aria-hidden="true"></div>
-                        <div class="profile-dot d1" aria-hidden="true"></div>
-                        <div class="profile-dot d2" aria-hidden="true"></div>
-                        <div class="profile-dot d3" aria-hidden="true"></div>
-                    </div>
-                    <div class="stats-card">
-                        <div class="stat">
-                            <span class="stat-num"><span id="expYears">2</span><span class="stat-plus">+</span></span>
-                            <span class="stat-label">años de experiencia</span>
+                <div class="solutions-bento">
+                    <!-- Solución 1 (Destacada) -->
+                    <article class="solution-card solution-wide spotlight-card reveal">
+                        <div class="solution-top">
+                            <div class="solution-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"></path>
+                                    <path d="m3 9 2.45-4.9A2 2 0 0 1 7.24 3h9.52a2 2 0 0 1 1.8 1.1L21 9"></path>
+                                    <path d="M12 3v6"></path>
+                                </svg>
+                            </div>
+                            <span class="solution-sector">Comercios, Distribuidoras &amp; PyMEs</span>
                         </div>
-                        <div class="stat-divider"></div>
-                        <div class="stat">
-                            <span class="stat-num">14<span class="stat-plus">+</span></span>
-                            <span class="stat-label">tecnologías</span>
+                        <h3>Stock, ventas, facturación y cajas bajo control</h3>
+                        <div class="pain-vs-gain">
+                            <div class="pain-box">
+                                <span class="pv-label pain">Antes</span>
+                                <p>Planillas sueltas, faltantes de mercadería, cuotas difíciles de seguir y cajas que no cierran.</p>
+                            </div>
+                            <div class="gain-box">
+                                <span class="pv-label gain">Con nuestra solución</span>
+                                <p>Todo centralizado por sucursal y depósito: stock exacto, facturación con IVA, cuentas corrientes y arqueo de caja al instante.</p>
+                            </div>
+                        </div>
+                        <div class="outcome-pills">
+                            <span>Cero diferencias de stock</span>
+                            <span>Cobranzas y cuotas al día</span>
+                            <span>Guaraníes, Dólares y varias sucursales</span>
+                        </div>
+                    </article>
+
+                    <!-- Solución 2 -->
+                    <article class="solution-card spotlight-card reveal">
+                        <div class="solution-top">
+                            <div class="solution-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                                    <path d="M7 2v20"></path>
+                                    <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+                                </svg>
+                            </div>
+                            <span class="solution-sector">Restaurantes, Bares &amp; Gastronomía</span>
+                        </div>
+                        <h3>De la mesa a la cocina sin papel ni demoras</h3>
+                        <ul class="solution-list">
+                            <li>Mozos toman pedidos desde el celular</li>
+                            <li>Cocina ve cada orden y tiempos al instante</li>
+                            <li>Cobro rápido y cierre de mesa sin errores</li>
+                        </ul>
+                    </article>
+
+                    <!-- Solución 3 -->
+                    <article class="solution-card spotlight-card reveal">
+                        <div class="solution-top">
+                            <div class="solution-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                                    <path d="M3 3v5h5"></path>
+                                    <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+                                    <path d="M16 16h5v5"></path>
+                                </svg>
+                            </div>
+                            <span class="solution-sector">Empresas con Sistemas Antiguos</span>
+                        </div>
+                        <h3>Modernizá tu sistema viejo sin frenar tu negocio</h3>
+                        <ul class="solution-list">
+                            <li>Accedé desde cualquier PC o celular</li>
+                            <li>Sin instalaciones complicadas equipo por equipo</li>
+                            <li>Reportes listos en PDF y Excel en un clic</li>
+                        </ul>
+                    </article>
+
+                    <!-- Solución 4 -->
+                    <article class="solution-card spotlight-card reveal">
+                        <div class="solution-top">
+                            <div class="solution-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M3 3v18h18"></path>
+                                    <path d="m19 9-5 5-4-4-3 3"></path>
+                                </svg>
+                            </div>
+                            <span class="solution-sector">Finanzas, Eventos &amp; Emprendimientos</span>
+                        </div>
+                        <h3>Claridad sobre lo que entra, sale y falta cobrar</h3>
+                        <ul class="solution-list">
+                            <li>Resumen claro de ingresos, gastos y saldo real</li>
+                            <li>Control de pagos pendientes, parciales y pagados</li>
+                            <li>Comprobantes por WhatsApp y planillas Excel</li>
+                        </ul>
+                    </article>
+
+                    <!-- Solución 5 -->
+                    <article class="solution-card spotlight-card reveal">
+                        <div class="solution-top">
+                            <div class="solution-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="18" height="14" x="3" y="3" rx="2"></rect>
+                                    <path d="M7 21h10"></path>
+                                    <path d="M12 17v4"></path>
+                                </svg>
+                            </div>
+                            <span class="solution-sector">Ventas Online &amp; Presencia Digital</span>
+                        </div>
+                        <h3>Webs rápidas y catálogos listos para vender</h3>
+                        <ul class="solution-list">
+                            <li>Imagen profesional pensada para celulares</li>
+                            <li>Catálogo de productos fácil de actualizar</li>
+                            <li>Pedidos y consultas directas sin fricción</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <!-- ====== DIAGNÓSTICO INTERACTIVO ====== -->
+                <div id="diagnostico" class="diagnostic-panel spotlight-card reveal">
+                    <div class="diagnostic-header">
+                        <span class="mono-tag">Diagnóstico rápido</span>
+                        <h3>¿Qué querés mejorar hoy en tu negocio?</h3>
+                    </div>
+
+                    <div class="diagnostic-chips" id="diagnosticChips" role="group" aria-label="Necesidades del negocio">
+                        <button type="button" class="diag-chip" data-need="erp" aria-pressed="false">
+                            <span class="diag-check" aria-hidden="true"></span>
+                            Controlar stock, ventas y facturación
+                        </button>
+                        <button type="button" class="diag-chip" data-need="gastro" aria-pressed="false">
+                            <span class="diag-check" aria-hidden="true"></span>
+                            Agilizar pedidos en restaurante / cocina
+                        </button>
+                        <button type="button" class="diag-chip" data-need="legacy" aria-pressed="false">
+                            <span class="diag-check" aria-hidden="true"></span>
+                            Modernizar un sistema viejo
+                        </button>
+                        <button type="button" class="diag-chip" data-need="finanzas" aria-pressed="false">
+                            <span class="diag-check" aria-hidden="true"></span>
+                            Ordenar finanzas y cobros pendientes
+                        </button>
+                        <button type="button" class="diag-chip" data-need="web" aria-pressed="false">
+                            <span class="diag-check" aria-hidden="true"></span>
+                            Tener web profesional o catálogo de pedidos
+                        </button>
+                        <button type="button" class="diag-chip" data-need="custom" aria-pressed="false">
+                            <span class="diag-check" aria-hidden="true"></span>
+                            Automatizar tareas repetitivas
+                        </button>
+                        <button type="button" class="diag-chip" data-need="otro" aria-pressed="false">
+                            <span class="diag-check" aria-hidden="true"></span>
+                            Otro
+                        </button>
+                    </div>
+
+                    <!-- Campo personalizado para "Otro" -->
+                    <div class="diag-custom-wrap" id="diagCustomWrap" hidden>
+                        <label for="diagCustomInput" class="diag-custom-label">Contame qué necesitás mejorar en tu negocio</label>
+                        <textarea
+                            id="diagCustomInput"
+                            class="diag-custom-input"
+                            rows="3"
+                            placeholder="Ej: Necesito controlar turnos, citas, inventario o una herramienta específica para mi equipo..."
+                        ></textarea>
+                    </div>
+
+                    <div class="diagnostic-result" id="diagnosticResult">
+                        <div class="diag-result-copy">
+                            <span class="diag-result-badge" id="diagBadge">Tu plan sugerido</span>
+                            <h4 id="diagTitle">Marcá una o más opciones arriba</h4>
+                            <p id="diagText">Armamos el mensaje listo para enviarme directo por WhatsApp.</p>
+                            <div class="diag-modules" id="diagModules"></div>
+                        </div>
+                        <div class="diag-result-actions">
+                            <a
+                                id="diagWaLink"
+                                href="https://wa.me/595983456253?text=Hola%20Michel%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20c%C3%B3mo%20mejorar%20mi%20negocio."
+                                target="_blank"
+                                rel="noopener"
+                                class="btn btn-primary"
+                            >
+                                Enviar por WhatsApp →
+                            </a>
+                            <button type="button" id="diagCopyBtn" class="btn btn-secondary">
+                                Copiar resumen
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <div class="scroll-hint" aria-hidden="true">
-                <span class="scroll-line"></span>
-                <span class="scroll-text">scroll</span>
-            </div>
-        </header>
-
-        <main>
-
-            <!-- ====== SOBRE MÍ ====== -->
-            <section id="sobre-mi" class="section reveal">
-                <div class="section-label">01 — sobre mí</div>
-                <div class="about-layout">
-                    <div class="about-text">
-                        <h2>Construyo cosas<br /><em>que importan.</em></h2>
-                        <p>Soy un desarrollador apasionado por crear software que resuelva problemas reales de negocio. Mi trayectoria abarca desde el desarrollo de software de escritorio en Java hasta la modernización y construcción de <strong>sistemas ERP web completos y escalables</strong> con Next.js y NestJS.</p>
-                        <p>Me enfoco en el diseño de arquitecturas limpias, modelos de datos consistentes, multiempresa, multimoneda y experiencias web rápidas y accesibles.</p>
+        <!-- ====== 02. CASOS REALES ====== -->
+        <section id="proyectos" class="section">
+            <div class="container">
+                <div class="section-head-row reveal">
+                    <div>
+                        <span class="section-eyebrow">02 — Casos reales</span>
+                        <h2>Soluciones ya <em>funcionando.</em></h2>
                     </div>
-                    <div class="about-highlights">
-                        <div class="highlight-item">
-                            <div class="hi-icon">⚡︎</div>
-                            <div>
-                                <strong>Arquitectura y Rendimiento</strong>
-                                <p>Monorepos estructurados, validaciones tipadas y bases de datos optimizadas.</p>
-                            </div>
-                        </div>
-                        <div class="highlight-item">
-                            <div class="hi-icon">⌞ ⌝</div>
-                            <div>
-                                <strong>100% Responsive & Accesible</strong>
-                                <p>Interfaces web intuitivas adaptadas al flujo diario de los usuarios.</p>
-                            </div>
-                        </div>
-                        <div class="highlight-item">
-                            <div class="hi-icon">🏢</div>
-                            <div>
-                                <strong>Sistemas Empresariales Reales</strong>
-                                <p>Experiencia en facturación, kardex de stock, cobranzas, cajas y auditoría.</p>
-                            </div>
-                        </div>
+
+                    <div class="filter-bar" id="projectFilters" role="tablist" aria-label="Filtrar casos por rubro">
+                        <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">Todos</button>
+                        <button type="button" class="filter-pill" data-filter="empresas" role="tab" aria-selected="false">Comercios &amp; Empresas</button>
+                        <button type="button" class="filter-pill" data-filter="gastro" role="tab" aria-selected="false">Gastronomía</button>
+                        <button type="button" class="filter-pill" data-filter="finanzas" role="tab" aria-selected="false">Finanzas &amp; Eventos</button>
                     </div>
                 </div>
-            </section>
 
-            <!-- ====== HABILIDADES ====== -->
-            <section id="habilidades" class="section reveal">
-                <div class="section-label">02 — habilidades</div>
-                <h2>Stack <em>técnico.</em></h2>
-                <div class="skills-container">
-                    <div class="skill-category">
-                        <p class="skill-cat-title">Frontend Moderno</p>
-                        <div class="skills-row">
-                            <div class="skill-tag featured">
-                                <span class="skill-icon">◆</span> TypeScript
-                            </div>
-                            <div class="skill-tag featured">
-                                <span class="skill-icon">◆</span> Next.js (App Router)
-                            </div>
-                            <div class="skill-tag">
-                                <span class="skill-icon">◆</span> React 19
-                            </div>
-                            <div class="skill-tag">
-                                <span class="skill-icon">◆</span> Tailwind CSS
-                            </div>
-                            <div class="skill-tag">
-                                <span class="skill-icon">◆</span> TanStack Table
-                            </div>
-                            <div class="skill-tag">
-                                <span class="skill-icon">◆</span> Astro
-                            </div>
-                            <div class="skill-tag">
-                                <span class="skill-icon">◆</span> HTML5 & CSS3
-                            </div>
-                        </div>
-                    </div>
-                    <div class="skill-divider"></div>
-                    <div class="skill-category">
-                        <p class="skill-cat-title">Backend & APIs</p>
-                        <div class="skills-row">
-                            <div class="skill-tag featured">
-                                <span class="skill-icon">◆</span> NestJS
-                            </div>
-                            <div class="skill-tag">
-                                <span class="skill-icon">◆</span> Node.js
-                            </div>
-                            <div class="skill-tag featured">
-                                <span class="skill-icon">◆</span> Java
-                            </div>
-                            <div class="skill-tag">
-                                <span class="skill-icon">◆</span> REST APIs / OpenAPI
-                            </div>
-                            <div class="skill-tag">
-                                <span class="skill-icon">◆</span> Zod (Validación)
-                            </div>
-                            <div class="skill-tag">
-                                <span class="skill-icon">◆</span> GeneXus
-                            </div>
-                        </div>
-                    </div>
-                    <div class="skill-divider"></div>
-                    <div class="skill-category">
-                        <p class="skill-cat-title">Bases de Datos & Caché</p>
-                        <div class="skills-row">
-                            <div class="skill-tag featured">
-                                <span class="skill-icon">◆</span> PostgreSQL 18
-                            </div>
-                            <div class="skill-tag featured">
-                                <span class="skill-icon">◆</span> Prisma ORM
-                            </div>
-                            <div class="skill-tag">
-                                <span class="skill-icon">◆</span> Redis
-                            </div>
-                            <div class="skill-tag">
-                                <span class="skill-icon">◆</span> MySQL
-                            </div>
-                            <div class="skill-tag">
-                                <span class="skill-icon">◆</span> SQL Server
-                            </div>
-                        </div>
-                    </div>
-                    <div class="skill-divider"></div>
-                    <div class="skill-category">
-                        <p class="skill-cat-title">Arquitectura & Herramientas</p>
-                        <div class="skills-row">
-                            <div class="skill-tag featured">
-                                <span class="skill-icon">◆</span> Turborepo (Monorepos)
-                            </div>
-                            <div class="skill-tag">
-                                <span class="skill-icon">◆</span> Git & GitHub
-                            </div>
-                            <div class="skill-tag">
-                                <span class="skill-icon">◆</span> Docker
-                            </div>
-                            <div class="skill-tag">
-                                <span class="skill-icon">◆</span> JasperReports
-                            </div>
-                            <div class="skill-tag">
-                                <span class="skill-icon">◆</span> Clean Architecture / DDD
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
+                <div class="projects-grid" id="projectsGrid">
 
-            <!-- ====== PROYECTOS ====== -->
-            <section id="proyectos" class="section reveal">
-                <div class="section-label">03 — proyectos</div>
-                <h2>Trabajos <em>destacados</em></h2>
-                <div class="projects-grid">
-
-                    <!-- PROYECTO 01 (FLAGSHIP DESTACADO): DISTRI MUEBLES WEB -->
-                    <article class="project-card featured-project">
-                        <div class="featured-content">
-                            <div class="project-header">
-                                <span class="project-num">01</span>
-                                <div class="project-tags-group">
-                                    <span class="project-tag tag-featured">Proyecto Destacado</span>
-                                    <span class="project-tag">ERP Web</span>
-                                    <span class="project-tag">Full-Stack</span>
+                    <!-- CASO 01: DISTRI WEB -->
+                    <article class="project-card project-flagship spotlight-card reveal" data-category="empresas">
+                        <div class="flagship-body">
+                            <div class="project-top-meta">
+                                <span class="project-index">01</span>
+                                <div class="tag-list">
+                                    <span class="tag tag-accent">Caso Destacado</span>
+                                    <span class="tag">Distribuidora</span>
                                 </div>
                             </div>
-                            <h3>Distri Muebles — Plataforma ERP Web</h3>
-                            <p>
-                                Modernización y reconstrucción web integral de un sistema ERP comercial de escritorio (Java/MySQL) hacia una arquitectura full-stack de alto rendimiento. Desarrollado con <strong>Next.js 16</strong>, <strong>NestJS</strong>, <strong>TypeScript</strong>, <strong>Prisma ORM</strong> y <strong>PostgreSQL 18</strong> en un monorepo administrado con Turborepo.
+
+                            <h3>Distri Web — Gestión Comercial Completa</h3>
+                            <p class="project-desc">
+                                Transformamos un sistema viejo de oficina en una plataforma accesible desde cualquier lugar para controlar ventas, stock, cobros y sucursales sin errores.
                             </p>
-                            
-                            <div class="project-features-list">
-                                <div class="project-feature-item">Multiempresa & Multisucursal</div>
-                                <div class="project-feature-item">Multimoneda (PYG, USD, EUR)</div>
-                                <div class="project-feature-item">Stock & Kardex Multidepósito</div>
-                                <div class="project-feature-item">Ventas, Facturación & Cobranzas</div>
-                                <div class="project-feature-item">Gestión de Cajas & Bancos</div>
-                                <div class="project-feature-item">Auditoría Inmutable de Operaciones</div>
+
+                            <div class="feature-check-grid">
+                                <span>Varias empresas y sucursales</span>
+                                <span>Guaraníes, Dólares y Euros</span>
+                                <span>Stock por depósito</span>
+                                <span>Ventas, Facturación e IVA</span>
+                                <span>Cuentas corrientes y cuotas</span>
+                                <span>Cajas, bancos y auditoría</span>
                             </div>
 
-                            <div class="project-tech">
-                                <span>Next.js 16</span>
-                                <span>NestJS</span>
-                                <span>TypeScript</span>
-                                <span>PostgreSQL 18</span>
-                                <span>Prisma ORM</span>
-                                <span>Tailwind CSS</span>
-                                <span>TanStack Table</span>
-                                <span>Redis</span>
-                                <span>Zod</span>
+                            <div class="project-actions">
+                                <button type="button" class="btn btn-primary" data-modal-open="distriModal">
+                                    Ver todo lo que resuelve →
+                                </button>
                             </div>
+                        </div>
 
-                            <button class="project-btn-detail" id="btnOpenDistriModal" type="button">
-                                Ver arquitectura y detalles <span class="arrow">→</span>
+                        <div class="flagship-media">
+                            <div class="browser-frame">
+                                <div class="browser-bar" aria-hidden="true">
+                                    <span class="b-dot"></span>
+                                    <span class="b-dot"></span>
+                                    <span class="b-dot"></span>
+                                    <span class="b-url">distri-web · panel general</span>
+                                </div>
+                                <img
+                                    src="src/images/distrimuebles-preview.jpg"
+                                    alt="Panel de control comercial de Distri Web"
+                                    loading="lazy"
+                                />
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CASO 02: PEDIDOS FLASH -->
+                    <article class="project-card spotlight-card reveal" data-category="gastro">
+                        <div class="project-top-meta">
+                            <span class="project-index">02</span>
+                            <div class="tag-list">
+                                <span class="tag tag-accent">Restaurantes</span>
+                            </div>
+                        </div>
+                        <h3>Pedidos Flash — Salón, Cocina y Caja</h3>
+                        <p class="project-desc">
+                            <em>"De la mesa a la cocina, en un flash."</em> — Elimina los pedidos en papel y conecta mozos, cocina y caja en tiempo real.
+                        </p>
+                        <div class="mini-highlights">
+                            <span>Mapa de mesas</span>
+                            <span>Pantalla de cocina con tiempos</span>
+                            <span>Cierre rápido en caja</span>
+                        </div>
+                        <div class="project-actions">
+                            <button type="button" class="btn btn-secondary btn-sm" data-modal-open="pedidosFlashModal">
+                                Ver cómo funciona →
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- CASO 03: CONTROL FINANCIERO -->
+                    <article class="project-card spotlight-card reveal" data-category="finanzas">
+                        <div class="project-top-meta">
+                            <span class="project-index">03</span>
+                            <div class="tag-list">
+                                <span class="tag">Finanzas</span>
+                            </div>
+                        </div>
+                        <h3>Control Financiero — Presupuestos y Saldos</h3>
+                        <p class="project-desc">
+                            Centraliza ingresos, gastos fijos, ahorros, presupuestos mensuales y comprobantes con gráficos claros por mes.
+                        </p>
+                        <div class="mini-highlights">
+                            <span>Pagados y pendientes</span>
+                            <span>Respaldo de comprobantes</span>
+                            <span>Resumen visual mensual</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="#contacto" class="text-link">Quiero algo similar →</a>
+                        </div>
+                    </article>
+
+                    <!-- CASO 04: PEDIDOS EXPRESS & EVENTOS -->
+                    <article class="project-card spotlight-card reveal" data-category="gastro finanzas">
+                        <div class="project-top-meta">
+                            <span class="project-index">04</span>
+                            <div class="tag-list">
+                                <span class="tag">Eventos &amp; Delivery</span>
+                            </div>
+                        </div>
+                        <h3>Pedidos Express y Recaudación en Vivo</h3>
+                        <p class="project-desc">
+                            Carga rápida de pedidos en Guaraníes con totales en vivo, control de pagos en 1 clic, envío de comprobantes por WhatsApp y descarga a Excel.
+                        </p>
+                        <div class="mini-highlights">
+                            <span>Cobrado vs. pendiente en vivo</span>
+                            <span>Comprobante por WhatsApp</span>
+                            <span>Exportación a Excel</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="#contacto" class="text-link">Quiero algo similar →</a>
+                        </div>
+                    </article>
+
+                    <!-- CASO 05: DESPACHOS Y LOGÍSTICA -->
+                    <article class="project-card spotlight-card reveal" data-category="empresas">
+                        <div class="project-top-meta">
+                            <span class="project-index">05</span>
+                            <div class="tag-list">
+                                <span class="tag">Logística &amp; Aduanas</span>
+                            </div>
+                        </div>
+                        <h3>Control de Despachos y Mercaderías</h3>
+                        <p class="project-desc">
+                            Ordena operaciones aduaneras, seguimiento de mercaderías, cálculo de aranceles y reportes listos para control y auditoría.
+                        </p>
+                        <div class="mini-highlights">
+                            <span>Cálculo automático</span>
+                            <span>Seguimiento de cargas</span>
+                            <span>Reportes listos para imprimir</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="#contacto" class="text-link">Consultar solución →</a>
+                        </div>
+                    </article>
+
+                    <!-- CASO 06: E-COMMERCE COMERCIAL -->
+                    <article class="project-card spotlight-card reveal" data-category="empresas">
+                        <div class="project-top-meta">
+                            <span class="project-index">06</span>
+                            <div class="tag-list">
+                                <span class="tag">Ventas Online</span>
+                            </div>
+                        </div>
+                        <h3>Catálogo Online y Gestión Comercial</h3>
+                        <p class="project-desc">
+                            Muestra productos en línea conectados con inventario, registro de ventas y base de clientes ordenada.
+                        </p>
+                        <div class="mini-highlights">
+                            <span>Catálogo actualizado</span>
+                            <span>Control de inventario</span>
+                            <span>Historial de clientes</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="#contacto" class="text-link">Consultar solución →</a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== 03. CÓMO TRABAJAMOS ====== -->
+        <section id="proceso" class="section section-alt">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-eyebrow">03 — Cómo trabajamos</span>
+                    <h2>Simple, claro y <em>sin vueltas.</em></h2>
+                </div>
+
+                <div class="process-grid">
+                    <div class="process-step spotlight-card reveal">
+                        <span class="step-num">01</span>
+                        <h3>Escuchamos tu negocio</h3>
+                        <p>Detectamos dónde perdés tiempo o dinero hoy.</p>
+                    </div>
+
+                    <div class="process-step spotlight-card reveal">
+                        <span class="step-num">02</span>
+                        <h3>Diseñamos a medida</h3>
+                        <p>Simple y rápido para que tu equipo lo use sin fricción.</p>
+                    </div>
+
+                    <div class="process-step spotlight-card reveal">
+                        <span class="step-num">03</span>
+                        <h3>Ves avances reales</h3>
+                        <p>Probás cada mejora en vivo antes de seguir avanzando.</p>
+                    </div>
+
+                    <div class="process-step spotlight-card reveal">
+                        <span class="step-num">04</span>
+                        <h3>Puesta en marcha</h3>
+                        <p>Capacitación al equipo y acompañamiento continuo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== 04. CONTACTO ====== -->
+        <section id="contacto" class="section">
+            <div class="container">
+                <div class="contact-panel spotlight-card reveal">
+                    <div class="contact-left">
+                        <span class="section-eyebrow">04 — Contacto</span>
+                        <h2>¿Ordenamos y hacemos crecer <em>tu negocio?</em></h2>
+                        <p>
+                            Contame qué necesitás mejorar y coordinamos una charla breve sin compromiso.
+                        </p>
+                    </div>
+
+                    <div class="contact-right">
+                        <a class="contact-card-link contact-card-primary" href="https://wa.me/595983456253?text=Hola%20Michel%2C%20me%20gustar%C3%ADa%20consultar%20sobre%20una%20soluci%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener">
+                            <div>
+                                <span class="contact-kicker">WhatsApp directo</span>
+                                <strong>+595 983 456 253</strong>
+                            </div>
+                            <span class="contact-arrow" aria-hidden="true">↗</span>
+                        </a>
+
+                        <div class="contact-card-item">
+                            <a class="contact-main-link" href="mailto:michelsotodev@gmail.com">
+                                <span class="contact-kicker">Email</span>
+                                <strong>michelsotodev@gmail.com</strong>
+                            </a>
+                            <button type="button" class="copy-pill" id="copyEmailBtn" data-copy="michelsotodev@gmail.com" aria-label="Copiar dirección de correo">
+                                Copiar
                             </button>
                         </div>
 
-                        <div class="featured-visual">
-                            <div class="project-preview-wrap">
-                                <img class="project-preview-img" src="src/images/distrimuebles-preview.jpg" alt="Dashboard y sistema web Distri Muebles" loading="lazy" />
+                        <a class="contact-card-link" href="https://instagram.com/michelsottto" target="_blank" rel="noopener">
+                            <div>
+                                <span class="contact-kicker">Instagram</span>
+                                <strong>@michelsottto</strong>
                             </div>
-                        </div>
-                    </article>
-
-                    <!-- PROYECTO 02: SISTEMA DE DESPACHOS Y LOGÍSTICA -->
-                    <article class="project-card">
-                        <div class="project-header">
-                            <span class="project-num">02</span>
-                            <span class="project-tag">Desktop</span>
-                        </div>
-                        <h3>Sistema de Despachos & Logística</h3>
-                        <p>Aplicación de escritorio para la gestión operativa aduanera, control de mercaderías, cálculo arancelario y reportes estadísticos avanzados con JasperReports.</p>
-                        <div class="project-tech">
-                            <span>Java</span><span>MySQL</span><span>JasperReports</span><span>JDBC</span>
-                        </div>
-                        <a class="project-link" href="#contacto">Consultar detalles <span class="arrow">→</span></a>
-                    </article>
-
-                    <!-- PROYECTO 03: E-COMMERCE -->
-                    <article class="project-card">
-                        <div class="project-header">
-                            <span class="project-num">03</span>
-                            <span class="project-tag">Web & Low-Code</span>
-                        </div>
-                        <h3>E-Commerce & Gestión Comercial</h3>
-                        <p>Plataforma para catálogo online, control de inventario, ventas y administración de clientes desarrollada con tecnología GeneXus y SQL Server.</p>
-                        <div class="project-tech">
-                            <span>GeneXus</span><span>SQL Server</span><span>Web Forms</span>
-                        </div>
-                        <a class="project-link" href="#contacto">En desarrollo <span class="arrow">→</span></a>
-                    </article>
-
-                    <!-- PROYECTO 04: PORTAFOLIO PERSONAL -->
-                    <article class="project-card">
-                        <div class="project-header">
-                            <span class="project-num">04</span>
-                            <span class="project-tag">Frontend</span>
-                        </div>
-                        <h3>Portafolio Personal Web</h3>
-                        <p>Sitio personal responsivo con tema dinámico oscuro/claro, arquitectura CSS modular, animaciones fluidas y optimización de rendimiento sin dependencias pesadas.</p>
-                        <div class="project-tech">
-                            <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Astro</span>
-                        </div>
-                        <a class="project-link" href="#inicio">Volver arriba <span class="arrow">↑</span></a>
-                    </article>
-
-                </div>
-            </section>
-
-            <!-- ====== CONTACTO ====== -->
-            <section id="contacto" class="section reveal">
-                <div class="section-label">04 — contacto</div>
-                <div class="contact-wrapper">
-                    <div class="contact-text">
-                        <h2>¿Trabajamos<br /><em>juntos?</em></h2>
-                        <p>Estoy disponible para proyectos de modernización de software, desarrollo full-stack y colaboraciones tecnológicas. No dudes en escribirme.</p>
-                    </div>
-                    <div class="contact-links">                      
-                        <a class="contact-item" href="mailto:michelsotodev@gmail.com">
-                            <span class="contact-platform">Email</span>
-                            <strong class="contact-value">michelsotodev@gmail.com</strong>
-                            <span class="contact-arrow">↗</span>
+                            <span class="contact-arrow" aria-hidden="true">↗</span>
                         </a>
-                        <a class="contact-item" href="https://github.com/MichelDev07" target="_blank" rel="noopener">
-                            <span class="contact-platform">GitHub</span>
-                            <strong class="contact-value">MichelDev07</strong>
-                            <span class="contact-arrow">↗</span>
-                        </a>
-                        <a class="contact-item" href="https://instagram.com/michelsottto" target="_blank" rel="noopener">
-                            <span class="contact-platform">Instagram</span>
-                            <strong class="contact-value">@michelsottto</strong>
-                            <span class="contact-arrow">↗</span>
+
+                        <a class="contact-card-link" href="https://github.com/MichelDev07" target="_blank" rel="noopener">
+                            <div>
+                                <span class="contact-kicker">GitHub</span>
+                                <strong>github.com/MichelDev07</strong>
+                            </div>
+                            <span class="contact-arrow" aria-hidden="true">↗</span>
                         </a>
                     </div>
                 </div>
-            </section>
+            </div>
+        </section>
+    </main>
 
-        </main>
+    <!-- ====== FOOTER ====== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="brand-mark sm">MS</span>
+                <span>Michel Soto</span>
+            </div>
+            <div class="footer-right">
+                <a href="#inicio" class="back-top" aria-label="Volver arriba">↑ Arriba</a>
+            </div>
+        </div>
+    </footer>
 
-        <footer class="site-footer">
-            <span class="footer-code">System.out.println("© <span id="year"></span> Michel Soto");</span>
-            <span class="footer-dot"></span>
-            <span>Hecho con pasión desde 🇵🇾</span>
-        </footer>
-
-    </div>
-
-    <!-- ====== MODAL DETALLES DISTRI MUEBLES ====== -->
-    <div class="modal-overlay" id="distriModal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
+    <!-- ====== MODAL 1: DISTRI WEB ====== -->
+    <div class="modal-overlay" id="distriModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="distriModalTitle">
         <div class="modal-container">
             <header class="modal-header">
-                <div class="modal-header-meta">
-                    <span class="modal-badge">// Arquitectura & Caso de Estudio</span>
-                    <h3 class="modal-title" id="modalTitle">Distri Muebles — Plataforma ERP Web</h3>
+                <div>
+                    <span class="mono-tag">Caso de éxito · Distribuidora</span>
+                    <h3 class="modal-title" id="distriModalTitle">Distri Web — Qué resuelve el sistema</h3>
                 </div>
-                <button class="modal-close-btn" id="btnCloseDistriModal" type="button" aria-label="Cerrar ventana">✕</button>
+                <button class="modal-close-btn" type="button" data-modal-close aria-label="Cerrar ventana">✕</button>
             </header>
 
             <div class="modal-body">
-                <div>
-                    <h4 class="modal-section-title">01. Resumen de la Reconstrucción Web</h4>
-                    <p class="modal-desc-text">
-                        Modernización y migración arquitectónica integral de un sistema ERP comercial originalmente construido en Java Swing/NetBeans y MySQL hacia una plataforma Web moderna, reactiva y escalable. Diseñada bajo un monorepo administrado con <strong>Turborepo</strong> y <strong>pnpm workspaces</strong>, garantizando separación estricta de responsabilidades, alta mantenibilidad y cumplimiento de reglas fiscales y financieras reales (multi-tasa IVA 10%, 5% y exento).
-                    </p>
-                </div>
-
-                <div>
-                    <h4 class="modal-section-title">02. Arquitectura de 4 Capas</h4>
-                    <div class="arch-cards-grid">
-                        <div class="arch-card">
-                            <div class="arch-card-header">
-                                <span class="arch-card-icon">◆</span> Frontend Web Moderno
-                            </div>
-                            <p>Desarrollado con <strong>Next.js 16 (App Router)</strong>, <strong>React 19</strong> y <strong>TypeScript</strong>. Interfaz administrativa fluida con <strong>Tailwind CSS</strong>, tablas dinámicas avanzadas con <strong>TanStack Table</strong> y validación de formularios con <strong>Zod</strong>.</p>
-                            <span class="arch-card-tech">Next.js · React 19 · Tailwind CSS · TanStack</span>
-                        </div>
-
-                        <div class="arch-card">
-                            <div class="arch-card-header">
-                                <span class="arch-card-icon">◆</span> Backend & API REST
-                            </div>
-                            <p>Construido con <strong>NestJS</strong> siguiendo principios de <strong>Clean Architecture</strong> y Domain-Driven Design (DDD). Documentación automática con <strong>OpenAPI / Swagger</strong>, autenticación con <strong>Argon2</strong> y sesiones seguras.</p>
-                            <span class="arch-card-tech">NestJS · TypeScript · OpenAPI · Argon2</span>
-                        </div>
-
-                        <div class="arch-card">
-                            <div class="arch-card-header">
-                                <span class="arch-card-icon">◆</span> Base de Datos & Dominio
-                            </div>
-                            <p><strong>PostgreSQL 18</strong> con <strong>Prisma ORM</strong>. Aislamiento lógico multiempresa y multisucursal mediante <code>empresa_id</code> obligatorio. Precisión financiera con tipos <code>numeric</code> y gestión multimoneda con cotizaciones históricas.</p>
-                            <span class="arch-card-tech">PostgreSQL 18 · Prisma ORM · Multiempresa</span>
-                        </div>
-
-                        <div class="arch-card">
-                            <div class="arch-card-header">
-                                <span class="arch-card-icon">◆</span> Procesos Asíncronos & Reportes
-                            </div>
-                            <p>Microservicio trabajador en segundo plano con <strong>Redis</strong> para tareas pesadas. Emisión de facturas y comprobantes en PDF con <strong>Playwright</strong> y exportación de reportes analíticos a planillas Excel con <strong>ExcelJS</strong>.</p>
-                            <span class="arch-card-tech">Redis · Worker · Playwright PDF · ExcelJS</span>
-                        </div>
+                <div class="arch-cards-grid">
+                    <div class="arch-card">
+                        <div class="arch-card-header">Control sin estar en la oficina</div>
+                        <p>Reemplazó un programa viejo que solo funcionaba en una PC por acceso seguro desde cualquier sucursal o celular.</p>
+                    </div>
+                    <div class="arch-card">
+                        <div class="arch-card-header">Stock exacto en cada depósito</div>
+                        <p>Cada entrada, salida, traslado o venta actualiza el inventario al instante y evita quiebres inesperados.</p>
+                    </div>
+                    <div class="arch-card">
+                        <div class="arch-card-header">Ventas, cuotas y cobros claros</div>
+                        <p>Emisión de presupuestos, facturación con IVA (10%, 5% y exento), planes de cuotas y seguimiento de clientes.</p>
+                    </div>
+                    <div class="arch-card">
+                        <div class="arch-card-header">Cajas, bancos y reportes al instante</div>
+                        <p>Apertura, cierre y arqueo de caja transparente, control de cheques y exportación inmediata a PDF y Excel.</p>
                     </div>
                 </div>
 
                 <div>
-                    <h4 class="modal-section-title">03. Módulos Funcionales Implementados</h4>
+                    <h4 class="modal-section-title">Áreas cubiertas</h4>
                     <div class="modules-chips-grid">
-                        <span class="module-chip"><span>✓</span> Ventas & Facturación Electrónica</span>
-                        <span class="module-chip"><span>✓</span> Control de Stock & Kardex Multidepósito</span>
-                        <span class="module-chip"><span>✓</span> Cuentas Corrientes & Planes de Cuotas</span>
-                        <span class="module-chip"><span>✓</span> Cobranzas Parciales & Créditos</span>
-                        <span class="module-chip"><span>✓</span> Cajas (Apertura, Cierre y Arqueo)</span>
-                        <span class="module-chip"><span>✓</span> Gestión Bancaria & Control de Cheques</span>
-                        <span class="module-chip"><span>✓</span> Compras & Cuentas a Pagar</span>
-                        <span class="module-chip"><span>✓</span> Presupuestos & Conversión a Pedido</span>
-                        <span class="module-chip"><span>✓</span> Auditoría Inmutable de Operaciones</span>
-                        <span class="module-chip"><span>✓</span> Multimoneda (PYG, USD, EUR)</span>
+                        <span class="module-chip">✓ Ventas y Facturación</span>
+                        <span class="module-chip">✓ Stock por Depósito</span>
+                        <span class="module-chip">✓ Cuentas Corrientes y Cuotas</span>
+                        <span class="module-chip">✓ Cobranzas Parciales</span>
+                        <span class="module-chip">✓ Apertura y Cierre de Cajas</span>
+                        <span class="module-chip">✓ Bancos y Cheques</span>
+                        <span class="module-chip">✓ Compras y Proveedores</span>
+                        <span class="module-chip">✓ Presupuestos a Pedido</span>
+                        <span class="module-chip">✓ Historial y Auditoría</span>
+                        <span class="module-chip">✓ Guaraníes, Dólares y Euros</span>
                     </div>
                 </div>
             </div>
 
             <footer class="modal-footer">
-                <button class="btn btn-ghost" id="btnCloseModalFooter" type="button">Cerrar ventana</button>
+                <a href="https://wa.me/595983456253?text=Hola%20Michel%2C%20vi%20el%20caso%20Distri%20Web%20y%20quiero%20algo%20similar%20para%20mi%20negocio." target="_blank" rel="noopener" class="btn btn-primary btn-sm">Quiero esto para mi negocio</a>
+                <button class="btn btn-secondary btn-sm" type="button" data-modal-close>Cerrar</button>
             </footer>
         </div>
     </div>
 
-    <script>
-        // Tema
-        const toggle = document.getElementById('themeToggle');
-        const html = document.documentElement;
-        const saved = localStorage.getItem('theme') || 'dark';
-        if (saved === 'light') html.classList.remove('dark');
+    <!-- ====== MODAL 2: PEDIDOS FLASH ====== -->
+    <div class="modal-overlay" id="pedidosFlashModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pedidosFlashModalTitle">
+        <div class="modal-container">
+            <header class="modal-header">
+                <div>
+                    <span class="mono-tag">Caso de éxito · Gastronomía</span>
+                    <h3 class="modal-title" id="pedidosFlashModalTitle">Pedidos Flash — Cómo mejora tu restaurante</h3>
+                </div>
+                <button class="modal-close-btn" type="button" data-modal-close aria-label="Cerrar ventana">✕</button>
+            </header>
 
-        toggle.addEventListener('click', () => {
-            html.classList.toggle('dark');
-            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
-        });
+            <div class="modal-body">
+                <div class="arch-cards-grid">
+                    <div class="arch-card">
+                        <div class="arch-card-header">Salón más ágil</div>
+                        <p>Los mozos ven el mapa de mesas, cargan pedidos con adiciones desde el celular y reciben aviso cuando el plato está listo.</p>
+                    </div>
+                    <div class="arch-card">
+                        <div class="arch-card-header">Cocina ordenada sin papeles</div>
+                        <p>Pantalla en cocina con alertas de tiempo para priorizar cada comanda y evitar olvidos en horas pico.</p>
+                    </div>
+                    <div class="arch-card">
+                        <div class="arch-card-header">Caja rápida y transparente</div>
+                        <p>Detalle exacto de cada mesa lista para cobrar, registro de pagos y liberación inmediata de mesas.</p>
+                    </div>
+                    <div class="arch-card">
+                        <div class="arch-card-header">Control total del local</div>
+                        <p>Actualizá precios, menú, mesas y permisos del personal en segundos sin depender de terceros.</p>
+                    </div>
+                </div>
+            </div>
 
-        // Nav flotante al scroll
-        const nav = document.getElementById('floatingNav');
-        window.addEventListener('scroll', () => {
-            nav.classList.toggle('visible', window.scrollY > 80);
-        });
+            <footer class="modal-footer">
+                <a href="https://wa.me/595983456253?text=Hola%20Michel%2C%20vi%20Pedidos%20Flash%20y%20quiero%20consultar%20para%20mi%20restaurante." target="_blank" rel="noopener" class="btn btn-primary btn-sm">Consultar para mi restaurante</a>
+                <button class="btn btn-secondary btn-sm" type="button" data-modal-close>Cerrar</button>
+            </footer>
+        </div>
+    </div>
 
-        // Reveal al scroll
-        const reveals = document.querySelectorAll('.reveal');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(e => {
-                if (e.isIntersecting) {
-                    e.target.classList.add('revealed');
-                    observer.unobserve(e.target);
-                }
-            });
-        }, { threshold: 0.1 });
-        reveals.forEach(el => observer.observe(el));
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-        // Active nav link
-        const sections = document.querySelectorAll('section[id], header[id]');
-        const navLinks = document.querySelectorAll('.floating-nav a');
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(s => {
-                if (window.scrollY >= s.offsetTop - 120) current = s.id;
-            });
-            navLinks.forEach(a => {
-                a.classList.toggle('active', a.getAttribute('href') === '#' + current);
-            });
-        });
-        // Año en footer y cálculo dinámico de años de experiencia (inicio: 2024)
-        const currentYear = new Date().getFullYear();
-        const yearEl = document.getElementById("year");
-        if (yearEl) yearEl.innerText = currentYear;
-
-        const expEl = document.getElementById("expYears");
-        if (expEl) {
-            const startYear = 2024;
-            expEl.innerText = Math.max(1, currentYear - startYear);
-        }
-
-        // Modal Distri Muebles
-        const modal = document.getElementById('distriModal');
-        const openBtn = document.getElementById('btnOpenDistriModal');
-        const closeBtn = document.getElementById('btnCloseDistriModal');
-        const closeFooterBtn = document.getElementById('btnCloseModalFooter');
-
-        function openModal() {
-            if (!modal) return;
-            modal.classList.add('active');
-            modal.setAttribute('aria-hidden', 'false');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal() {
-            if (!modal) return;
-            modal.classList.remove('active');
-            modal.setAttribute('aria-hidden', 'true');
-            document.body.style.overflow = '';
-        }
-
-        if (openBtn) openBtn.addEventListener('click', openModal);
-        if (closeBtn) closeBtn.addEventListener('click', closeModal);
-        if (closeFooterBtn) closeFooterBtn.addEventListener('click', closeModal);
-
-        if (modal) {
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) closeModal();
-            });
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
-                closeModal();
-            }
-        });
-    </script>
+    <script src="app.js" defer></script>
 </body>
 </html>
